@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yo-ho-ho Regatta RSVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero-card">
+      <div class="badge">Team Building Day · Regatta RSVP</div>
+      <div class="waves">⛵️ 🌊 🛥️</div>
+      <h1>Yo-ho-ho, we’re having a regatta!</h1>
+      <p class="lead">
+        Get ready for a day on the water: a bit of team spirit, a bit of sea breeze,
+        and plenty of reasons to laugh together.
+      </p>
+      <p class="sublead">
+        Feel like a captain, catch the wind in the sails, or simply chill beautifully
+        on a boat with your colleagues.
+      </p>
+    </section>
+
+    <section class="form-card">
+      <form id="regattaForm">
+        <label class="field">
+          <span>1. Name & surname</span>
+          <input type="text" name="name" placeholder="Captain Jack Sparrow" required />
+        </label>
+
+        <label class="field">
+          <span>2. Which language do you communicate in?</span>
+          <select name="language" required>
+            <option value="" disabled selected>Choose your language</option>
+            <option value="English">English</option>
+            <option value="Russian">Russian</option>
+            <option value="Azerbaijani">Azerbaijani</option>
+            <option value="Turkish">Turkish</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+
+        <div class="field">
+          <span>3. What’s your sailing mood?</span>
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="choice" value="I’m in for the regatta, Captain! ⛵️" required />
+              <span>I’m in for the regatta, Captain! ⛵️</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="choice" value="I’m here for the boat, sun & chill 🛥️" />
+              <span>I’m here for the boat, sun & chill 🛥️</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="choice" value="Still thinking… where’s my life jacket?" />
+              <span>Still thinking… where’s my life jacket?</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="choice" value="I’ll stay on shore, but I’m with you in spirit" />
+              <span>I’ll stay on shore, but I’m with you in spirit</span>
+            </label>
+          </div>
+        </div>
+
+        <input type="hidden" name="timestamp" id="timestamp" />
+        <button type="submit" id="submitBtn">Send my signal flare 🚩</button>
+        <p id="status" class="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

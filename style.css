@@ -1,0 +1,201 @@
+:root {
+  --navy: #082b4f;
+  --blue: #0c7bbf;
+  --sky: #dff6ff;
+  --sand: #fff3d7;
+  --coral: #ff7b6b;
+  --white: #ffffff;
+  --shadow: 0 22px 70px rgba(8, 43, 79, 0.22);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--navy);
+  background:
+    radial-gradient(circle at top left, rgba(255, 243, 215, 0.95), transparent 34%),
+    linear-gradient(135deg, #c7f2ff 0%, #e8fbff 45%, #fff8e7 100%);
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  left: -10%;
+  width: 120%;
+  height: 180px;
+  background: rgba(12, 123, 191, 0.10);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+body::before { bottom: -80px; }
+body::after { bottom: -125px; background: rgba(12, 123, 191, 0.16); }
+
+.page-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 0.92fr;
+  gap: 28px;
+  align-items: center;
+  padding: 48px 0;
+}
+
+.hero-card,
+.form-card {
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.hero-card {
+  padding: 46px;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card::after {
+  content: "⚓";
+  position: absolute;
+  right: 28px;
+  bottom: 18px;
+  font-size: 86px;
+  opacity: 0.10;
+  transform: rotate(-12deg);
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--sand);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.waves {
+  margin-top: 44px;
+  font-size: clamp(48px, 8vw, 82px);
+  animation: float 4s ease-in-out infinite;
+}
+
+h1 {
+  margin: 18px 0 14px;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 0.94;
+  letter-spacing: -0.06em;
+}
+
+.lead,
+.sublead {
+  font-size: 18px;
+  line-height: 1.65;
+  max-width: 650px;
+}
+
+.sublead { opacity: 0.82; }
+
+.form-card { padding: 30px; }
+
+form { display: grid; gap: 22px; }
+
+.field { display: grid; gap: 10px; }
+.field > span {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  border: 2px solid rgba(8, 43, 79, 0.12);
+  border-radius: 18px;
+  padding: 16px 17px;
+  font: inherit;
+  color: var(--navy);
+  background: rgba(255, 255, 255, 0.86);
+  outline: none;
+  transition: 0.2s ease;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 5px rgba(12, 123, 191, 0.13);
+}
+
+.options { display: grid; gap: 12px; }
+
+.option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 15px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.option:hover {
+  transform: translateY(-2px);
+  border-color: rgba(12, 123, 191, 0.22);
+}
+
+.option input { accent-color: var(--blue); }
+
+button {
+  border: 0;
+  border-radius: 20px;
+  padding: 17px 22px;
+  font: inherit;
+  font-weight: 900;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--blue), var(--navy));
+  cursor: pointer;
+  box-shadow: 0 16px 34px rgba(8, 43, 79, 0.26);
+  transition: 0.18s ease;
+}
+
+button:hover { transform: translateY(-2px); }
+button:disabled { opacity: 0.65; cursor: wait; transform: none; }
+
+.status {
+  min-height: 26px;
+  margin: 0;
+  font-weight: 800;
+  text-align: center;
+}
+
+.status.success { color: #087f5b; }
+.status.error { color: #c92a2a; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@media (max-width: 850px) {
+  .page-shell {
+    grid-template-columns: 1fr;
+    padding: 28px 0;
+  }
+  .hero-card { min-height: auto; padding: 32px; }
+  .form-card { padding: 22px; }
+}
